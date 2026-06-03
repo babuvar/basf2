@@ -1,0 +1,10 @@
+Import('env')
+
+env['LIBS'] = [
+    'framework',
+    'tracking',
+    'cdc_dataobjects',
+    'tracking_ckf',
+    ]
+Return('env')
+

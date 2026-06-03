@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+
+##########################################################################
+# basf2 (Belle II Analysis Software Framework)                           #
+# Author: The Belle II Collaboration                                     #
+#                                                                        #
+# See git log for contributors and copyright holders.                    #
+# This file is licensed under LGPL-3.0, see LICENSE.md.                  #
+##########################################################################
+
+"""
+<header>
+  <output>CosmicsSimNoBkg.root</output>
+  <contact>giacomo.pietro@kit.edu</contact>
+  <cacheable/>
+  <description>
+    This steering file produces 10000 cosmic ray events without background, for the Run 1 (early_phase3) geometry.
+  </description>
+</header>
+"""
+
+from basf2 import create_path, set_random_seed, process
+from simulation import add_simulation
+from validation import statistics_plots, event_timing_plot
+
+set_random_seed(12345)
+
+main = create_path()
+
+# specify number of events to be generated
+main.add_module(
+    "EventInfoSetter", evtNumList=[10000], runList=[1], expList=[1003]
+)
+
+# Generate cosmic events.
+# Set initial radius to 350 cm to include KLM (excluded by default).
+main.add_module("Cosmics", cylindricalR=350)
+
+# detector simulation
+add_simulation(main)
+
+# memory profile
+main.add_module("Profile")
+
+# output
+main.add_module("RootOutput", outputFileName="../CosmicsSimNoBkg.root")
+
+main.add_module('Progress')
+process(main, calculateStatistics=True)
+
+statistics_plots(
+    "CosmicsSimNoBkg_statistics.root",
+    contact="giacomo.pietro@kit.edu",
+    job_desc="a standard simulation job with Cosmics events",
+    prefix="CosmicsSimNoBkg",
+)
+event_timing_plot(
+    "../CosmicsSimNoBkg.root",
+    "CosmicsSimNoBkg_statistics.root",
+    contact="giacomo.pietro@kit.edu",
+    job_desc="a standard simulation job with Cosmics events",
+    prefix="CosmicsSimNoBkg",
+)

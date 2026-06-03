@@ -1,0 +1,10 @@
+Import('env')
+
+env['LIBS'] = [
+    'framework', 'framework_io', 'framework_utilities_testhelpers',
+    '$ROOT_LIBS', 'GenVector',
+    '$XML_LIBS',
+    '$SQLITE_LIBS',
+]
+
+Return('env')

@@ -1,0 +1,13 @@
+Import('env')
+
+env['LIBS'] = [
+    'tracking_trackFindingCDC',
+    'cdc_dataobjects',
+    'mdst_dataobjects',
+    'framework',
+    'tracking'
+    ]
+
+env.Append(CXXFLAGS=['-Wshadow'])
+
+Return('env')

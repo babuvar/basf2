@@ -1,0 +1,6 @@
+Import('env')
+
+env['LIBS'] = ['analysis', 'framework', 'framework_io', 'analysis_dataobjects']
+
+Return('env')
+

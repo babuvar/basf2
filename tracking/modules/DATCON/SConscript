@@ -1,0 +1,9 @@
+Import('env')
+
+env['LIBS'] = [
+    'framework',
+    'tracking',
+    'tracking_datcon',
+    '$ROOT_LIBS']
+
+Return('env')

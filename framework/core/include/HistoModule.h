@@ -1,0 +1,42 @@
+/**************************************************************************
+ * basf2 (Belle II Analysis Software Framework)                           *
+ * Author: The Belle II Collaboration                                     *
+ *                                                                        *
+ * See git log for contributors and copyright holders.                    *
+ * This file is licensed under LGPL-3.0, see LICENSE.md.                  *
+ **************************************************************************/
+
+#pragma once
+
+#include <framework/core/Module.h>
+#include <framework/pcore/RbTuple.h>
+
+#define REG_HISTOGRAM   Belle2::RbTupleManager::Instance().register_module ( this );
+
+namespace Belle2 {
+
+  // Derived Module class  to replace Module class
+  /**
+      HistoModule.h is supposed to be used instead of Module.h for the modules
+      with histogram definitions to be managed by HistoManager.
+      A module HistoManager has to be registered on top of the module list for
+      the management.
+  */
+  class HistoModule : public Module {
+  public:
+    /** Constructor */
+    HistoModule() {};
+    /** Destructor */
+    virtual ~HistoModule() override {};
+
+    /** Function to define histograms */
+    /**
+       This function is hooked to HistoManager by calling
+               RbTupleManager::Instance().register_module ( this )
+       or using a macro REG_HISTOGRAM.
+       It is supposed to be done in initialize() function.
+    */
+    virtual void defineHisto() {};
+  };
+
+}

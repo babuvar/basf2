@@ -1,0 +1,22 @@
+Import('env')
+
+env['LIBS'] = [
+    'genfit2',
+    'framework',
+    'tracking_dataobjects',
+    'mdst_dataobjects',
+    'analysis',
+    'analysis_dataobjects',
+    'vxd',	
+    'svd',	
+    'svd_dataobjects',
+    'vxd_dataobjects',
+    'pxd_dataobjects',
+    'cdc_dataobjects',
+    'svd_dbobjects',
+    'hlt',
+    'hlt_dataobjects',
+    'trg_ecl_dataobjects',
+    'reconstruction_persistenceManager'
+    ]
+Return('env')

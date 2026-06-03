@@ -1,0 +1,4 @@
+Import('env')
+
+env['LIBS'] = ['genfit2', 'calibration_core']
+Return('env')
